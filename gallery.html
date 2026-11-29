@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b132b">
+    <link rel="manifest" href="/manifest.json">
+    <script type="module" src="auth-global.js" defer></script>
+    
+    <title>Gallery - MD Enterprise</title>
+
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.4/photoswipe.css">
+
+    <style>
+        /* Page-specific styles */
+        .gallery-header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background: linear-gradient(135deg, #f4faf2 0%, #eaf4e8 100%);
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        .gallery-header h1 {
+            color: var(--primary-purple);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .gallery-header p {
+            color: #555;
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .album-section {
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+        .album-title {
+            color: var(--primary-purple);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            border-left: 5px solid var(--app-accent);
+            padding-left: 15px;
+        }
+        .album-subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            position: relative;
+            background: #fff;
+            aspect-ratio: 4/3;
+            display: block;
+            text-decoration: none;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: #fff;
+            padding: 20px 15px 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+        .back-btn {
+            color: #fff; 
+            text-decoration: none; 
+            min-width: 44px; 
+            height: 44px; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 10px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+        .back-btn:active { background: rgba(255,255,255,0.1); }
+
+        @media (max-width: 768px) {
+            .gallery-header { padding: 25px 15px 15px; }
+            .gallery-header h1 { font-size: 1.4rem; }
+            .gallery-header p { font-size: 0.85rem; }
+            .album-section { padding: 0 10px; margin-bottom: 30px; }
+            .album-title { font-size: 1.2rem; padding-left: 10px; margin-bottom: 5px; }
+            .album-subtitle { font-size: 0.8rem; padding-left: 12px; margin-bottom: 15px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .gallery-caption { font-size: 0.65rem; padding: 15px 8px 6px; }
+        }
+    </style>
+</head>
+<body class="app-shell">
+
+    <!-- Header -->
+    <header class="standalone-solid-header">
+        <div style="display: flex; align-items: center; gap: 4px;">
+            <button onclick="handleBack()" class="back-btn" title="Go Back" aria-label="Go Back">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <div class="logo-container">
+                <img src="images/maurya_logo.png" alt="MD Enterprise">
+                <h1>MD Enterprise</h1>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="store.html">Store</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="account.html" class="header-action-btn" aria-label="Account">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app-main">
+        <div class="gallery-header">
+            <h1>Our Work & Store Gallery</h1>
+            <p>Explore our albums to see the best hardware, sanitary, electric, and plumbing services in Barabanki & Lucknow.</p>
+        </div>
+
+        <div class="container" style="padding: 0; max-width: 1300px; margin: 0 auto;">
+
+            <div class="album-section">
+                <h2 class="album-title">Our Store & Shop</h2>
+                <p class="album-subtitle">Visit the best hardware store in Barabanki for all your home and commercial needs.</p>
+
+                <div class="gallery-grid" id="album-store">
+                    <a href="images/store-front.jpg" class="gallery-item" data-pswp-width="800" data-pswp-height="600">
+                        <img src="images/store-front.jpg" alt="MD Enterprise Store Front" loading="lazy">
+                        <div class="gallery-caption">MD Enterprise Store Front</div>
+                    </a>
+                    <a href="images/store-inside.jpg" class="gallery-item" data-pswp-width="800" data-pswp-height="600">
+                        <img src="images/store-inside.jpg" alt="Store Inside View" loading="lazy">
+                        <div class="gallery-caption">Inside Our Hardware Shop</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="album-section">
+                <h2 class="album-title">Sanitary & Bathware</h2>
+                <p class="album-subtitle">Premium bathroom fittings, taps, and sanitary products in Barabanki & Lucknow.</p>
+
+                <div class="gallery-grid" id="album-sanitary">
+                    <a href="images/bathroom-1.jpg" class="gallery-item" data-pswp-width="800" data-pswp-height="600">
+                        <img src="images/bathroom-1.jpg" alt="Bathroom Fittings" loading="lazy">
+                        <div class="gallery-caption">Premium Bathroom Fittings</div>
+                    </a>
+                    <a href="images/bathroom-2.jpg" class="gallery-item" data-pswp-width="800" data-pswp-height="600">
+                        <img src="images/bathroom-2.jpg" alt="Sanitary Products" loading="lazy">
+                        <div class="gallery-caption">Best Sanitary Products</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="album-section">
+                <h2 class="album-title">Electric & Plumbing Services</h2>
+                <p class="album-subtitle">Top electric items and expert plumbing repair & maintenance services in Barabanki & Lucknow.</p>
+
+                <div class="gallery-grid" id="album-electric-plumbing">
+                    <a href="images/electric-1.jpg" class="gallery-item" data-pswp-width="800" data-pswp-height="600">
+                        <img src="images/electric-1.jpg" alt="Electric Items" loading="lazy">
+                        <div class="gallery-caption">Top Electric Items</div>
+                    </a>
+                    <a href="images/plumber-1.jpg" class="gallery-item" data-pswp-width="800" data-pswp-height="600">
+                        <img src="images/plumber-1.jpg" alt="Plumbing Work" loading="lazy">
+                        <div class="gallery-caption">Expert Plumbing Work</div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>MD Enterprise</h3>
+                <p>Your trusted partner for hardware tools and expert home services in Barabanki.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Store Address</h3>
+                <p>📍 Nagar Modd, Barabanki, UP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MD Enterprise. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Native back button behavior
+        function handleBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Handle image loading errors with local fallback text
+        document.querySelectorAll('.gallery-item img').forEach((img) => {
+            img.addEventListener('error', () => {
+                if (!img.dataset.fallbackApplied) {
+                    img.dataset.fallbackApplied = '1';
+                    // Replace broken image with a clean inline SVG placeholder
+                    img.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"%3E%3Crect width="400" height="300" fill="%23eef2f6"/%3E%3Ctext x="50%" y="50%" font-family="sans-serif" font-size="20" fill="%2394a3b8" text-anchor="middle" dominant-baseline="middle"%3EMD Enterprise%3C/text%3E%3C/svg%3E';
+                }
+            });
+        });
+    </script>
+
+    <!-- PhotoSwipe Lightbox with Native Back Button Handling -->
+    <script type="module">
+        import PhotoSwipeLightbox from 'https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.4/photoswipe-lightbox.esm.min.js';
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallery: '.gallery-grid',
+            children: 'a',
+            pswpModule: () => import('https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.4/photoswipe.esm.min.js')
+        });
+
+        lightbox.on('beforeOpen', () => {
+            // Push a state to history so Android hardware back button closes the lightbox
+            history.pushState({ lightboxOpen: true }, '');
+        });
+
+        lightbox.on('close', () => {
+            // If the user closes via UI (X button or swipe down), pop the history state
+            if (history.state && history.state.lightboxOpen) {
+                history.back();
+            }
+        });
+
+        // Listen for the hardware back button / browser back
+        window.addEventListener('popstate', (e) => {
+            if (lightbox.pswp && lightbox.pswp.isOpen) {
+                lightbox.pswp.close();
+            }
+        });
+
+        lightbox.init();
+    </script>
+    <script>
+    // Detect if the user is viewing inside a Native App (WebView) or a normal Browser
+    const isNativeApp = window.navigator.standalone === true || 
+                        window.matchMedia('(display-mode: standalone)').matches ||
+                        /wv|WebView|(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(navigator.userAgent);
+
+    // If it's an app, add the class to body to hide scrollbars
+    if (isNativeApp) {
+        document.body.classList.add('is-native');
+    }
+</script>
+</body>
+</html>

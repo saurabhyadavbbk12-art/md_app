@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b132b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    
+    <title>MD Enterprise</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Defer script so it doesn't block page rendering (prevents white flash) -->
+    <script type="module" src="auth-global.js" defer></script>
+</head>
+<body class="app-shell">
+
+   <header id="main-header" class="standalone-solid-header">
+        <div class="logo-container">
+            <img src="images/maurya_logo.png" alt="Maurya Hardware Logo">
+            <h1>MD Enterprise</h1>
+        </div>
+        
+        <nav class="app-nav">
+            <!-- Search Button -->
+            <button type="button" id="searchBtn" class="header-action-btn" aria-label="Search">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+
+            <!-- Search Popup -->
+            <div id="search-popup" class="search-popup" role="dialog" aria-label="Search products and services">
+                <input type="text" id="search-input" placeholder="Search (e.g. repair package 999, plumbing)..." autocomplete="off">
+                <div id="search-results" class="search-results"></div>
+            </div>
+            
+            <!-- Cart Icon -->
+            <a href="cart.html" class="header-action-btn cart-link" aria-label="Cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span id="cart-count" class="cart-badge">0</span>
+            </a>
+
+            <!-- Account Icon -->
+            <a href="account.html" id="nav-login-link" class="header-action-btn account-link" aria-label="Account">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+            
+            <!-- Menu Toggle Button -->
+            <button type="button" class="menu-toggle header-action-btn" id="mobile-menu-btn" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            
+            <!-- Nav List (Dropdown) -->
+            <ul id="nav-menu-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="store.html">Store</a></li>
+                <li><a href="packages.html">Annual Packages</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app-main">
+        <!-- Full-Screen Hero Slider -->
+        <section class="hero-slider" aria-label="Featured highlights">
+            <div class="slide active">
+                <img src="images/slide_1.png" alt="Maurya hardware Store">
+                <div class="slide-content">
+                    <h2>Excellence in Every Tool</h2>
+                    <p>"Building trust with strong hardware, paints, and unmatched durability." — M D Enterprises</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/slide_2.png" alt="Hardware Tools">
+                <div class="slide-content">
+                    <h2>Expert Repair & Maintenance</h2>
+                    <p>"Your reliable partner for all heavy tools, equipment, and home fixtures."</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/slide_3.png" alt="Repair Services and Annual Packages">
+                <div class="slide-content">
+                    <h2>Annual Repair & Care Package</h2>
+                    <p>"Get 3 yearly scheduled visits and priority fixes for just ₹999."</p>
+                </div>
+            </div>
+
+            <!-- Desktop Overlay Icons -->
+            <div class="hero-overlay-icons">
+                <a href="services.html" class="icon-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 6px;">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                    </svg>
+                    <h3>Our Services</h3>
+                    <p>View repair & setup options</p>
+                </a>
+                <a href="store.html" class="icon-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 6px;">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <h3>Our Store</h3>
+                    <p>Buy tools & hardware parts</p>
+                </a>
+                <a href="packages.html" class="icon-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 6px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <h3>Packages</h3>
+                    <p>Join & track repair status</p>
+                </a>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Mobile Quick Icons Bar -->
+            <section class="quick-icons-bar" aria-label="Quick actions">
+                <a href="services.html" class="icon-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                    </svg>
+                    <h3>Our Services</h3>
+                </a>
+                <a href="store.html" class="icon-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <h3>Our Store</h3>
+                </a>
+                <a href="packages.html" class="icon-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <h3>Repair Packages</h3>
+                </a>
+            </section>
+
+            <!-- Featured Store Products -->
+            <section aria-labelledby="featured-heading">
+                <h2 id="featured-heading" class="section-title">Featured Store Products</h2>
+                <div class="grid-container" id="home-products-grid">
+                    <!-- Skeletons while loading -->
+                    <div class="card skeleton-card"></div>
+                    <div class="card skeleton-card"></div>
+                    <div class="card skeleton-card"></div>
+                    <div class="card skeleton-card"></div>
+                </div>
+                <div class="section-cta">
+                    <a href="store.html" class="btn-primary">Show More Products &rarr;</a>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="about-premium-section">
+                <h2 class="section-title">
+                    Barabanki and Lucknow's One of the Most Trusted Store
+                    <span>MD Enterprise is Now Online to Serve</span>
+                </h2>
+                <p class="about-subtitle">
+                    Book services online, get free price consultations, and expert repairs for Homes, PGs, and Commercial spaces.
+                </p>
+
+                <div class="about-cards-grid">
+                    <div class="about-card">
+                        <div class="about-icon">📅</div>
+                        <h3>Online Booking & Free Consult</h3>
+                        <p>
+                            More than just a hardware shop. Book plumbers online, upload your current plumber's slip, and get a <strong>free price comparison</strong> before you decide.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">🛠️</div>
+                        <h3>All Types of Services</h3>
+                        <p>
+                            From regular home checkups and custom repairs to full-scale projects for <strong>Residential, PG/Hostel, and Commercial</strong> spaces. We handle it all.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">🏆</div>
+                        <h3>Top-Rated in Barabanki & Lucknow</h3>
+                        <p>
+                            Recognized as one of the best hardware suppliers and plumbing experts in Barabanki, now extending our premium services to the Lucknow region.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Preview -->
+            <section class="gallery-preview-section">
+                <h2 class="section-title">Our Store</h2>
+                <p class="section-subtitle">Take a look at our hardware store, premium products, and the expert services we provide.</p>
+
+                <div class="home-gallery-slider">
+                    <a href="gallery.html" class="gallery-slide-card">
+                        <img src="images/store-front.jpg" alt="Store Front" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Store+Front'">
+                        <div class="gallery-caption">Our Hardware Store</div>
+                    </a>
+                    <a href="gallery.html" class="gallery-slide-card">
+                        <img src="images/store-inside.jpg" alt="Store Inside" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Store+Inside'">
+                        <div class="gallery-caption">Inside Our Shop</div>
+                    </a>
+                    <a href="gallery.html" class="gallery-slide-card">
+                        <img src="images/bathroom-1.jpg" alt="Bathroom" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Bathroom'">
+                        <div class="gallery-caption">Premium Sanitary</div>
+                    </a>
+                    <a href="gallery.html" class="gallery-slide-card">
+                        <img src="images/electric-1.jpg" alt="Electric Items" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Electric'">
+                        <div class="gallery-caption">Electric & Plumbing</div>
+                    </a>
+                </div>
+
+                <div class="section-cta">
+                    <a href="gallery.html" class="btn-primary">View Full Gallery &rarr;</a>
+                </div>
+            </section>
+
+            <!-- Google Map Section -->
+            <section class="map-section">
+                <h2>Find Us on Google Maps</h2>
+                <p><strong>Address:</strong> Nagar Modd, Dewa Chinaht Road, Barethi, 225003, Barabanki, Uttar Pradesh</p>
+                <div class="map-box">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2695.0167642163206!2d81.1161965948769!3d26.963853524878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399be34e76d1a2d1%3A0x25bde824b662ea5b!2sMaurya%20Hardware%20%26%20Paints!5e0!3m2!1sen!2sin!4v1791346685397!5m2!1sen!2sin"
+                        width="100%"
+                        height="100%"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>MD Enterprise</h3>
+                <p>Your trusted destination for professional hardware tools, home fixtures, industrial equipment, and premium paints.</p>
+                
+                <p class="footer-contact-row">
+                    <i class="fa-solid fa-phone"></i>
+                    <a href="tel:+919918582184">+91 99185-82184</a>,
+                    <a href="tel:+917704810377">+91 77048-10377</a>
+                </p>
+                <p class="footer-contact-row">
+                    <i class="fa-solid fa-envelope"></i>
+                    <a href="mailto:mauryahardware11@gmail.com">mauryahardware11@gmail.com</a>
+                </p>
+            </div>
+
+            <div class="footer-col footer-links-col">
+                <h3>Quick Links</h3>
+                <div class="footer-links-list">
+                    <a href="about.html">About Us</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="refund.html">Refund Policy</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Store Address</h3>
+                <p>📍 Nagar Modd, Dewa Chinaht Road, Barethi, 225003</p>
+                <p>Barabanki, Lucknow (SCR), Uttar Pradesh</p>
+                <div class="social-row">
+                    <a href="https://www.instagram.com/md_enterprises0377" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-ig">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/917704810377?text=Hi%20Maurya%20Hardware,%20I%20found%20you%20on%20your%20website%20and%20want%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-wa">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:mauryahardware11@gmail.com" aria-label="Email" class="social-mail">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright-line">
+                &copy; 2026 MD Enterprise. All Rights Reserved.
+                <a href="admin.html" title="Admin Access" class="admin-gear-link">⚙️</a>
+            </p>
+            <a href="https://barabanks.netlify.app/" target="_blank" rel="noopener noreferrer" class="designed-by-barabanks">
+                ⚡ Designed by <span class="brand-name">Barabanks</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917704810377?text=Hi%20Maurya%20Hardware,%20I%20found%20you%20on%20your%20website%20and%20need%20some%20assistance." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="#ffffff">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.75 14.19c-.25.7-1.43 1.33-1.97 1.41-.52.08-1.18.12-3.8-1.01-3.18-1.38-5.26-4.63-5.42-4.85-.16-.22-1.28-1.7-1.28-3.25 0-1.55.81-2.31 1.1-2.62.28-.31.62-.39.83-.39.21 0 .42 0 .61.01.19 0 .45-.07.7.53.25.6 0.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.46.54-.15.15-.31.31-.13.61.18.3 0.79 1.3 1.69 2.11 1.16 1.03 2.14 1.35 2.44 1.5.3.15.48.13.66-.08.18-.21.78-.91.99-1.22.21-.31.42-.26.7-.15.28.11 1.78.84 2.08.99.3.15.5.23.57.35.07.12.07.7-.18 1.4z"/>
+        </svg>
+    </a>
+
+    <!-- Main App Logic -->
+    <script>
+        // 1. Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (!header) return;
+            header.classList.toggle('shrink', window.scrollY > 40);
+        }, { passive: true });
+
+        // 2. Menu & search popups
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navList = document.getElementById('nav-menu-list');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchPopup = document.getElementById('search-popup');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+
+        menuBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            searchPopup?.classList.remove('open');
+            navList?.classList.toggle('active');
+        });
+
+        searchBtn?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            navList?.classList.remove('active');
+            const isOpen = searchPopup?.classList.toggle('open');
+            if (isOpen) {
+                setTimeout(() => searchInput?.focus(), 60);
+            }
+        });
+
+        searchPopup?.addEventListener('click', (e) => e.stopPropagation());
+
+        document.addEventListener('click', () => {
+            navList?.classList.remove('active');
+            searchPopup?.classList.remove('open');
+        });
+
+        // 3. Hero slider
+        const slides = document.querySelectorAll('.slide');
+        if (slides.length > 1) {
+            let currentSlide = 0;
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 4500);
+        }
+
+        // 4. Fetch API Data (Single data load for featured products + search)
+        const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzGwlweGrzwTi3CCH-oj8ATzBpVK19WfPPxgcL7QokH78OUV8DAMg1XRzmMc2OGbe3_WQ/exec';
+        const FALLBACK_IMG = 'https://via.placeholder.com/300x200?text=MD+Enterprise';
+        let catalogData = [];
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function renderFeaturedProducts(data) {
+            const grid = document.getElementById('home-products-grid');
+            if (!grid) return;
+
+            const featured = data.filter((item) => item.type === 'product').slice(0, 4);
+            if (!featured.length) {
+                grid.innerHTML = '<p class="empty-state-msg">No products found.</p>';
+                return;
+            }
+
+            grid.innerHTML = featured.map((product) => {
+                const safeImg = escapeHtml(product.imageUrl || FALLBACK_IMG);
+                const safeTitle = escapeHtml(product.title || 'Product');
+                const safePrice = escapeHtml(product.price ?? '');
+                const safeId = escapeHtml(product.id || '');
+                return `
+                    <div class="card" id="${safeId}">
+                        <img src="${safeImg}" alt="${safeTitle}" class="product-thumb" loading="lazy">
+                        <h3>${safeTitle}</h3>
+                        <p class="product-price">₹${safePrice}</p>
+                        <a href="store.html" class="btn-cart-link">View in Store</a>
+                    </div>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('img.product-thumb').forEach((img) => {
+                img.addEventListener('error', () => {
+                    if (img.src !== FALLBACK_IMG) img.src = FALLBACK_IMG;
+                }, { once: true });
+            });
+        }
+
+        function renderSearchResults(query) {
+            if (!searchResults) return;
+            const cleanQuery = query.toLowerCase().trim();
+
+            if (cleanQuery.length < 2) {
+                searchResults.innerHTML = '<p class="search-hint">Type at least 2 letters...</p>';
+                return;
+            }
+
+            const numberMatch = cleanQuery.match(/\d+/);
+            const searchPrice = numberMatch ? numberMatch[0] : '';
+            const textQuery = cleanQuery.replace(/package|repair|service|product|store|\d+/g, '').trim();
+
+            const matches = catalogData.filter((item) => {
+                const title = String(item.title || '').toLowerCase();
+                const type = String(item.type || '').toLowerCase();
+                const price = item.price != null ? String(item.price) : '';
+
+                if ((cleanQuery.includes('package') || cleanQuery.includes('repair')) && type !== 'package') return false;
+                if (cleanQuery.includes('service') && type !== 'service') return false;
+                if ((cleanQuery.includes('product') || cleanQuery.includes('store')) && type !== 'product') return false;
+                if (searchPrice && !price.includes(searchPrice)) return false;
+                if (textQuery.length > 0 && !title.includes(textQuery)) return false;
+                return true;
+            });
+
+            if (!matches.length) {
+                searchResults.innerHTML = '<p class="search-hint">No results found.</p>';
+                return;
+            }
+
+            searchResults.innerHTML = matches.map((item) => {
+                const icon = item.type === 'product' ? '🛒' : (item.type === 'service' ? '🛠️' : '⭐');
+                const safeLink = escapeHtml(item.link || 'store.html');
+                const safeTitle = escapeHtml(item.title || '');
+                const safePrice = escapeHtml(item.price ?? '');
+                const safeType = escapeHtml(String(item.type || '').toUpperCase());
+                return `
+                    <a href="${safeLink}" class="search-result-item">
+                        <div class="search-result-title">${icon} ${safeTitle}</div>
+                        <div class="search-result-meta">₹${safePrice} • ${safeType}</div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        searchInput?.addEventListener('input', (e) => {
+            renderSearchResults(e.target.value);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch(GOOGLE_SHEET_API_URL)
+                .then((res) => res.json())
+                .then((data) => {
+                    catalogData = Array.isArray(data) ? data : [];
+                    renderFeaturedProducts(catalogData);
+                    if (searchInput && searchInput.value.trim().length >= 2) {
+                        renderSearchResults(searchInput.value);
+                    }
+                })
+                .catch((err) => {
+                    console.error('Catalog load error:', err);
+                    const grid = document.getElementById('home-products-grid');
+                    if (grid) {
+                        grid.innerHTML = '<p class="empty-state-msg">Could not load store products.</p>';
+                    }
+                });
+        });
+    </script>
+    <script>
+    // Detect if the user is viewing inside a Native App (WebView) or a normal Browser
+    const isNativeApp = window.navigator.standalone === true || 
+                        window.matchMedia('(display-mode: standalone)').matches ||
+                        /wv|WebView|(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(navigator.userAgent);
+
+    // If it's an app, add the class to body to hide scrollbars
+    if (isNativeApp) {
+        document.body.classList.add('is-native');
+    }
+</script>
+    <!-- Service Worker Registration for PWA / Native App Feel -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('✅ ServiceWorker registered successfully with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('❌ ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>

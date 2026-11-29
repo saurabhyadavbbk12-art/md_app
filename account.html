@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b132b">
+    <link rel="manifest" href="/manifest.json">
+    <script type="module" src="auth-global.js" defer></script>
+    
+    <title>My Account - MD Enterprise</title>
+
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .back-btn { color: #fff; min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: transparent; border: none; cursor: pointer; margin-right: 8px; }
+        .back-btn:active { background: rgba(255,255,255,0.1); }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex; background: #fff; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+        }
+        .tab-btn {
+            flex: 1; padding: 14px 10px; background: transparent; border: none; cursor: pointer;
+            font-weight: 600; font-size: 0.95rem; color: #64748b; border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab-btn.active { color: var(--primary-purple); border-bottom-color: var(--primary-purple); background: #f8fafc; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards & Badges */
+        .info-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 15px; }
+        .info-card h3 { color: var(--primary-purple); font-size: 1.1rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .badge-processing { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .badge-delivered { background: #e6f4ea; color: #137333; }
+        .badge-cancelled { background: #f8d7da; color: #721c24; }
+        .badge-active { background: #e6f4ea; color: #137333; }
+
+        /* Action Buttons */
+        .btn-whatsapp { display: inline-flex; align-items: center; gap: 6px; background: #25d366; color: #fff; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.85rem; border: none; cursor: pointer; transition: transform 0.1s; }
+        .btn-whatsapp:active { transform: scale(0.95); }
+        .btn-whatsapp.cancel { background: #dc3545; }
+        .btn-secondary { background: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: background 0.2s; }
+        .btn-secondary:hover { background: #e2e8f0; }
+
+        /* Order Items */
+        .order-item { border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 12px; background: #fafafa; }
+        .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #ddd; padding-bottom: 8px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+        .order-id { font-size: 0.85rem; font-weight: 700; color: #333; }
+        .order-date { font-size: 0.8rem; color: #666; }
+        .order-details { font-size: 0.85rem; color: #444; margin-bottom: 10px; line-height: 1.6; }
+        .order-details strong { color: #111; }
+        .order-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+        /* Modals (Logout & Edit Profile) */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 99999; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: #ffffff; border-radius: 16px; padding: 32px 28px 24px; max-width: 500px; width: 90%; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); transform: scale(0.9) translateY(20px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); border: 1px solid #e5e7eb; max-height: 90vh; overflow-y: auto; }
+        .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+        .modal-title { font-size: 1.35rem; font-weight: 700; color: #1f2937; margin-bottom: 16px; text-align: center; }
+        
+        /* Edit Profile Form (Flipkart Style) */
+        .form-group { margin-bottom: 18px; text-align: left; }
+        .form-group label { display: block; font-size: 0.95rem; font-weight: 700; color: #333; margin-bottom: 6px; }
+        .form-input { width: 100%; padding: 14px 16px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 16px; font-family: inherit; background: #fff; transition: border-color 0.2s; }
+        .form-input:focus { border-color: var(--primary-purple); outline: none; box-shadow: 0 0 0 3px rgba(94, 43, 151, 0.1); }
+        .form-row { display: flex; gap: 12px; }
+        .form-row .form-group { flex: 1; }
+        
+        /* Location Button Style */
+        .btn-location { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 8px; transition: background 0.2s; }
+        .btn-location:hover { background: #bae6fd; }
+        .location-status { font-size: 0.85rem; color: #16a34a; margin-top: 8px; display: none; text-align: center; font-weight: 600; }
+
+        /* Logout Modal Specifics */
+        .logout-modal-icon { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #fef3c7, #fde68a); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 26px; color: #d97706; }
+        .logout-modal-message { font-size: 0.95rem; color: #6b7280; line-height: 1.5; margin-bottom: 24px; text-align: center; }
+        .logout-modal-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+        .logout-btn-cancel, .logout-btn-confirm { flex: 1; padding: 12px 20px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s ease; }
+        .logout-btn-cancel { background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
+        .logout-btn-confirm { background: var(--primary-purple); color: #ffffff; }
+        
+        /* WhatsApp Help Box */
+        .whatsapp-help { display: none; margin-top: 10px; padding: 12px; background: #dcfce7; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 0.85rem; color: #166534; }
+    </style>
+</head>
+<body class="app-shell">
+
+    <header class="standalone-solid-header">
+        <div style="display: flex; align-items: center; gap: 4px;">
+            <button onclick="window.location.href='index.html'" class="back-btn" title="Go Home">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <div class="logo-container">
+                <img src="images/maurya_logo.png" alt="MD Enterprise">
+                <h1>My Account</h1>
+            </div>
+        </div>
+        <nav>
+            <ul><li><button id="logout-btn" style="background:none;border:none;color:#fff;font-weight:600;cursor:pointer;font-size:0.95rem;">Logout</button></li></ul>
+        </nav>
+    </header>
+
+    <main id="app-main">
+        <div class="container" style="max-width: 800px; padding-top: 20px;">
+            
+            <div id="loading" style="text-align:center; padding: 50px;">
+                <div class="spinner" style="border: 4px solid #e2e8f0; border-top-color: var(--primary-purple); width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 15px; animation: spin 0.8s linear infinite;"></div>
+                <p>Loading your account...</p>
+            </div>
+
+            <div id="dashboard" style="display: none;">
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-tab="profile">Profile</button>
+                    <button class="tab-btn" data-tab="packages">My Packages</button>
+                    <button class="tab-btn" data-tab="orders">Recent Orders</button>
+                </div>
+
+                <!-- 1. Profile Tab -->
+                <div id="tab-profile" class="tab-content active">
+                    <div class="info-card">
+                        <h3>👋 Welcome, <span id="user-name">User</span></h3>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 5px;"><strong>Email:</strong> <span id="user-email"></span></p>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 5px;"><strong>Phone:</strong> <span id="user-phone">Not Set</span></p>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 5px;"><strong>Address:</strong> <span id="user-address">Not Set</span></p>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;"><strong>Location:</strong> <span id="user-location">Not Set</span></p>
+                        <button id="edit-profile-btn" class="btn-secondary">✏️ Edit Profile</button>
+                    </div>
+                </div>
+
+                <!-- 2. Packages Tab -->
+                <div id="tab-packages" class="tab-content">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-purple);">Active Repair Packages</h3>
+                    <div id="packages-list"></div>
+                </div>
+
+                <!-- 3. Recent Orders Tab -->
+                <div id="tab-orders" class="tab-content">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-purple);">Recent Orders (Last 3)</h3>
+                    <div id="recent-orders-list"></div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button id="view-history-btn" class="btn-secondary" style="width: 100%; padding: 12px;">View Full Order History</button>
+                    </div>
+
+                    <div id="order-history-box" style="display: none; margin-top: 20px; border-top: 2px dashed #ccc; padding-top: 20px;">
+                        <h3 style="margin-bottom: 15px; color: var(--primary-purple);">📦 Delivered Order History</h3>
+                        <div id="history-orders-list"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 class="modal-title">Edit Profile Details</h3>
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="edit-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="edit-phone" class="form-input" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit Mobile">
+                </div>
+                <div class="form-group">
+                    <label>Complete Address</label>
+                    <input type="text" id="edit-address" class="form-input" placeholder="House No, Street, Village">
+                </div>
+                <div class="form-group">
+                    <label>Landmark (Nearby Place)</label>
+                    <input type="text" id="edit-landmark" class="form-input" placeholder="e.g. Near Hanuman Mandir">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>District (जिला)</label>
+                        <select id="edit-city" class="form-input" style="appearance: auto; background: #fff;">
+                            <option value="Barabanki">Barabanki</option>
+                            <option value="Lucknow">Lucknow</option>
+                            <option value="Other">Other District (Contact on WhatsApp)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pincode</label>
+                        <input type="text" id="edit-pincode" class="form-input" pattern="[0-9]{6}" maxlength="6">
+                    </div>
+                </div>
+
+                <div id="other-district-help" class="whatsapp-help">
+                    <p>अभी हम सिर्फ Barabanki और Lucknow में ही डिलीवरी करते हैं। आप दूसरे जिले से हैं? कृपया हमसे WhatsApp पर संपर्क करें।</p>
+                    <a href="https://wa.me/917704810377?text=Hello%20MD%20Enterprise,%20I%20want%20to%20order%20from%20a%20different%20district." target="_blank" style="display: inline-flex; align-items: center; gap: 5px; background: #25d366; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 5px;">💬 Chat on WhatsApp</a>
+                </div>
+                
+                <div class="form-group" style="margin-top: 20px; border-top: 1px dashed #ddd; padding-top: 20px;">
+                    <label>📍 Exact Delivery Location (Optional)</label>
+                    <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Share your live location so our delivery person/technician can find you easily.</p>
+                    <button type="button" id="get-location-btn" class="btn-location">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Share Live Location on Map
+                    </button>
+                    <div id="location-status" class="location-status">✅ Location Captured Successfully!</div>
+                    <input type="hidden" id="edit-location-url" value="">
+                </div>
+
+                <div class="logout-modal-buttons">
+                    <button type="button" id="cancel-edit-btn" class="logout-btn-cancel">Cancel</button>
+                    <button type="submit" id="save-profile-btn" class="logout-btn-confirm">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 400px; text-align: center;">
+            <div class="logout-modal-icon">🚪</div>
+            <h3 class="modal-title">Confirm Logout</h3>
+            <p class="logout-modal-message">Are you sure you want to logout from your account?</p>
+            <div class="logout-modal-buttons">
+                <button id="logout-cancel-btn" class="logout-btn-cancel">Cancel</button>
+                <button id="logout-confirm-btn" class="logout-btn-confirm">Yes, Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const isNativeApp = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches || /wv|WebView|(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(navigator.userAgent);
+        if (isNativeApp) document.body.classList.add('is-native');
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // ✅ कैंसिल रिक्वेस्ट फंक्शन
+        window.requestCancel = async function(orderId, items, paymentId, dateStr) {
+            if (!confirm("Are you sure you want to request cancellation?")) return;
+            try {
+                const { doc, updateDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+                await updateDoc(doc(window.MDDB, "orders", orderId), { status: "Cancel Requested" });
+                
+                const msg = encodeURIComponent(`Hello MD Enterprise,\n\nI want to CANCEL my order.\n\nOrder ID: #${orderId}\nProduct: ${decodeURIComponent(items)}\nPayment ID: ${paymentId}\nDate: ${dateStr}`);
+                window.open(`https://wa.me/917704810377?text=${msg}`, '_blank');
+                
+                alert("Cancellation request sent. Admin will contact you.");
+                location.reload();
+            } catch (err) {
+                console.error(err);
+                alert("Could not send request. Please try WhatsApp directly.");
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!window.MDUser) {
+                document.getElementById('loading').innerHTML = '<p>Error loading auth system. Please refresh.</p>';
+                return;
+            }
+
+            await window.MDUser.ready();
+
+            if (!window.MDUser.isLoggedIn()) {
+                window.location.href = 'login.html?redirect=account.html';
+                return;
+            }
+
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+
+            const user = window.MDUser;
+            const db = window.MDDB;
+
+            const updateProfileUI = () => {
+                document.getElementById('user-name').textContent = user.profile?.fullName || user.displayName || 'User';
+                document.getElementById('user-email').textContent = user.email;
+                document.getElementById('user-phone').textContent = user.profile?.phone || 'Not Set';
+                
+                let addrParts = [];
+                if (user.profile?.address) addrParts.push(user.profile.address);
+                if (user.profile?.landmark) addrParts.push(`(Near ${user.profile.landmark})`);
+                if (user.profile?.city) addrParts.push(user.profile.city);
+                if (user.profile?.pincode) addrParts.push(user.profile.pincode);
+                
+                document.getElementById('user-address').textContent = addrParts.length > 0 ? addrParts.join(', ') : 'Not Set';
+                
+                const locSpan = document.getElementById('user-location');
+                if (user.profile?.locationUrl) {
+                    locSpan.innerHTML = `<a href="${user.profile.locationUrl}" target="_blank" style="color: var(--primary-purple); font-weight: bold;">🗺️ View Saved Map Pin</a>`;
+                } else {
+                    locSpan.textContent = 'Not Set';
+                }
+            };
+            updateProfileUI();
+
+            const editModal = document.getElementById('edit-profile-modal');
+            const editBtn = document.getElementById('edit-profile-btn');
+            const cancelEditBtn = document.getElementById('cancel-edit-btn');
+            const editForm = document.getElementById('edit-profile-form');
+            const citySelect = document.getElementById('edit-city');
+            const otherDistrictHelp = document.getElementById('other-district-help');
+
+            citySelect.addEventListener('change', (e) => {
+                if (e.target.value === 'Other') {
+                    otherDistrictHelp.style.display = 'block';
+                } else {
+                    otherDistrictHelp.style.display = 'none';
+                }
+            });
+
+            editBtn.addEventListener('click', () => {
+                document.getElementById('edit-name').value = user.profile?.fullName || user.displayName || '';
+                document.getElementById('edit-phone').value = user.profile?.phone || '';
+                document.getElementById('edit-address').value = user.profile?.address || '';
+                document.getElementById('edit-landmark').value = user.profile?.landmark || '';
+                
+                const savedCity = user.profile?.city || 'Barabanki';
+                if (savedCity !== 'Barabanki' && savedCity !== 'Lucknow') {
+                    citySelect.value = 'Other';
+                    otherDistrictHelp.style.display = 'block';
+                } else {
+                    citySelect.value = savedCity;
+                    otherDistrictHelp.style.display = 'none';
+                }
+
+                document.getElementById('edit-pincode').value = user.profile?.pincode || '';
+                document.getElementById('edit-location-url').value = user.profile?.locationUrl || '';
+                
+                const locStatus = document.getElementById('location-status');
+                if (user.profile?.locationUrl) {
+                    locStatus.style.display = 'block';
+                    locStatus.textContent = "✅ Saved location found.";
+                } else {
+                    locStatus.style.display = 'none';
+                }
+                
+                editModal.classList.add('active');
+            });
+
+            cancelEditBtn.addEventListener('click', () => editModal.classList.remove('active'));
+
+            editModal.addEventListener('click', (e) => {
+                if (e.target === editModal) {
+                    editModal.classList.remove('active');
+                }
+            });
+
+            document.getElementById('get-location-btn').addEventListener('click', () => {
+                const btn = document.getElementById('get-location-btn');
+                const status = document.getElementById('location-status');
+                
+                if (!navigator.geolocation) {
+                    alert("Geolocation is not supported by your browser/device.");
+                    return;
+                }
+
+                btn.textContent = "📍 Getting location...";
+                btn.disabled = true;
+
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+                        
+                        document.getElementById('edit-location-url').value = mapUrl;
+                        
+                        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Update Location`;
+                        btn.disabled = false;
+                        
+                        status.style.display = 'block';
+                        status.textContent = "✅ Location Captured Successfully!";
+                    },
+                    (error) => {
+                        console.error("Error getting location:", error);
+                        alert("Could not get your location. Please allow location permissions in your browser/app settings.");
+                        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Share Live Location on Map`;
+                        btn.disabled = false;
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+            });
+
+            editForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('save-profile-btn');
+                btn.textContent = 'Saving...';
+                btn.disabled = true;
+
+                const updatedData = {
+                    fullName: document.getElementById('edit-name').value,
+                    phone: document.getElementById('edit-phone').value,
+                    address: document.getElementById('edit-address').value,
+                    landmark: document.getElementById('edit-landmark').value,
+                    city: document.getElementById('edit-city').value,
+                    pincode: document.getElementById('edit-pincode').value,
+                    locationUrl: document.getElementById('edit-location-url').value,
+                    updatedAt: new Date().toISOString()
+                };
+
+                try {
+                    const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+                    await setDoc(doc(db, "users", user.uid), updatedData, { merge: true });
+                    
+                    await user.refresh();
+                    updateProfileUI();
+                    
+                    btn.textContent = 'Saved!';
+                    setTimeout(() => {
+                        editModal.classList.remove('active');
+                        btn.textContent = 'Save Changes';
+                        btn.disabled = false;
+                    }, 1000);
+                } catch (err) {
+                    console.error(err);
+                    alert("Failed to save profile. Try again.");
+                    btn.textContent = 'Save Changes';
+                    btn.disabled = false;
+                }
+            });
+
+            const { collection, query, where, getDocs } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+            
+            try {
+                const pq = query(collection(db, "subscriptions"), where("userId", "==", user.uid));
+                const pSnapshot = await getDocs(pq);
+                const pList = document.getElementById('packages-list');
+                
+                if (pSnapshot.empty) {
+                    pList.innerHTML = '<div class="info-card"><p style="text-align:center; color:#666;">No active packages found. <a href="packages.html" style="color:var(--primary-purple);">Browse Packages</a></p></div>';
+                } else {
+                    let pHtml = '';
+                    pSnapshot.forEach(doc => {
+                        const p = doc.data();
+                        pHtml += `
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <span class="order-id">⭐ ${p.planName || 'Annual Package'}</span>
+                                    <span class="badge badge-active">Active</span>
+                                </div>
+                                <div class="order-details">
+                                    <strong>Visits Remaining:</strong> ${p.remainingVisits || '3/3'}<br>
+                                    <strong>Expiry Date:</strong> ${p.expiryDate ? new Date(p.expiryDate).toLocaleDateString() : 'N/A'}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    pList.innerHTML = pHtml;
+                }
+
+                const oq = query(collection(db, "orders"), where("userId", "==", user.uid));
+                const oSnapshot = await getDocs(oq);
+                let allOrders = [];
+                oSnapshot.forEach(doc => allOrders.push({ id: doc.id, ...doc.data() }));
+                allOrders.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+                const recentOrders = allOrders.slice(0, 3);
+                const historyOrders = allOrders.filter(o => o.status === 'Delivered');
+
+                const renderOrderHTML = (order) => {
+                    const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'N/A';
+                    const paymentId = order.paymentId || 'N/A';
+                    const items = Array.isArray(order.items) ? order.items.join(', ') : (order.items || 'Hardware Items');
+                    const status = order.status || 'Processing';
+
+                    let actionBtn = '';
+                    if (status === 'Processing' || status === 'Pending') {
+                        actionBtn = `<button class="btn-whatsapp cancel" onclick="requestCancel('${order.id}', '${encodeURIComponent(items)}', '${paymentId}', '${dateStr}')">❌ Cancel Order</button>`;
+                    } else if (status === 'Delivered') {
+                        const msg = encodeURIComponent(`Hello MD Enterprise,\n\nI want to RETURN/EXCHANGE a product.\n\nOrder ID: #${order.id}\nProduct: ${items}\nPayment ID: ${paymentId}\nDate: ${dateStr}`);
+                        actionBtn = `<a href="https://wa.me/917704810377?text=${msg}" target="_blank" class="btn-whatsapp">🔄 Return via WhatsApp</a>`;
+                    }
+
+                    let badgeClass = 'badge-processing';
+                    if (status === 'Delivered') badgeClass = 'badge-delivered';
+                    if (status === 'Cancelled') badgeClass = 'badge-cancelled';
+                    if (status === 'Cancel Requested') badgeClass = 'badge-cancelled';
+
+                    return `
+                        <div class="order-item">
+                            <div class="order-header">
+                                <div>
+                                    <div class="order-id">Order #${order.id.substring(0,8)}</div>
+                                    <div class="order-date">${dateStr}</div>
+                                </div>
+                                <span class="badge ${badgeClass}">${status}</span>
+                            </div>
+                            <div class="order-details">
+                                <strong>Items:</strong> ${items}<br>
+                                <strong>Amount:</strong> ₹${order.totalAmount || '0'}<br>
+                                <strong>Payment ID:</strong> ${paymentId}
+                            </div>
+                            <div class="order-actions">
+                                ${actionBtn}
+                            </div>
+                        </div>
+                    `;
+                };
+
+                const recentList = document.getElementById('recent-orders-list');
+                const historyList = document.getElementById('history-orders-list');
+
+                if (recentOrders.length === 0) {
+                    recentList.innerHTML = '<div class="info-card"><p style="text-align:center; color:#666;">No recent orders.</p></div>';
+                } else {
+                    recentList.innerHTML = recentOrders.map(o => renderOrderHTML(o)).join('');
+                }
+
+                if (historyOrders.length === 0) {
+                    historyList.innerHTML = '<p style="text-align:center; color:#666;">No delivered orders yet.</p>';
+                } else {
+                    historyList.innerHTML = historyOrders.map(o => renderOrderHTML(o)).join('');
+                }
+
+                document.getElementById('view-history-btn').addEventListener('click', function() {
+                    const box = document.getElementById('order-history-box');
+                    if (box.style.display === 'none') {
+                        box.style.display = 'block';
+                        this.textContent = 'Hide Order History';
+                    } else {
+                        box.style.display = 'none';
+                        this.textContent = 'View Full Order History';
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error loading data:", error);
+            }
+        });
+
+        const logoutModal = document.getElementById('logout-modal');
+        const logoutCancelBtn = document.getElementById('logout-cancel-btn');
+        const logoutConfirmBtn = document.getElementById('logout-confirm-btn');
+
+        document.getElementById('logout-btn').addEventListener('click', () => logoutModal.classList.add('active'));
+        logoutCancelBtn.addEventListener('click', () => logoutModal.classList.remove('active'));
+
+        logoutConfirmBtn.addEventListener('click', async () => {
+            if(window.MDAuth) {
+                await window.MDAuth.signOut();
+                localStorage.removeItem('md_user_cache_permanent');
+                sessionStorage.removeItem('md_user_cache');
+                sessionStorage.removeItem('md_is_admin'); // एडमिन कैश साफ़ करें
+                window.location.href = 'login.html';
+            }
+        });
+
+        logoutModal.addEventListener('click', (e) => {
+            if (e.target === logoutModal) logoutModal.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b132b">
+    <link rel="manifest" href="/manifest.json">
+    <script type="module" src="auth-global.js" defer></script>
+    
+    <title>Login - MD Enterprise</title>
+
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .auth-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - var(--header-height));
+            padding: 20px;
+            background: linear-gradient(135deg, #f4faf2 0%, #eaf4e8 100%);
+        }
+        .auth-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(94, 43, 151, 0.1);
+        }
+        .auth-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: contain;
+            margin: 0 auto 15px;
+            display: block;
+            border: 2px solid var(--app-accent);
+            background: #fff;
+        }
+        .auth-box h2 { color: var(--primary-purple); font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; text-align: center; }
+        .auth-box p { color: #64748b; font-size: 0.95rem; margin-bottom: 25px; text-align: center; }
+        
+        .input-group { text-align: left; margin-bottom: 18px; }
+        .input-group label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+        .input-field {
+            width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 10px;
+            font-size: 16px; background: #f8fafc; color: var(--text-dark); outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .input-field:focus { border-color: var(--primary-purple); background: #fff; }
+        
+        .auth-btn {
+            width: 100%; padding: 14px; background: var(--primary-purple); color: #fff;
+            border: none; border-radius: 10px; font-size: 1.05rem; font-weight: 700;
+            cursor: pointer; margin-top: 10px; transition: background 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 15px rgba(94, 43, 151, 0.25);
+        }
+        .auth-btn:active { transform: scale(0.98); background: var(--purple-hover); }
+        
+        .auth-toggle { margin-top: 20px; font-size: 0.9rem; color: #64748b; text-align: center; }
+        .auth-toggle a { color: var(--primary-purple); font-weight: 700; text-decoration: none; cursor: pointer; }
+        .auth-toggle a:hover { text-decoration: underline; }
+        
+        .signup-only { display: none; }
+        .back-btn { color: #fff; min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: transparent; border: none; cursor: pointer; margin-right: 8px; }
+        .back-btn:active { background: rgba(255,255,255,0.1); }
+        
+        .error-msg { color: #d9534f; font-size: 0.85rem; margin-top: 10px; text-align: center; display: none; }
+        .error-msg.show { display: block; }
+    </style>
+</head>
+<body class="app-shell">
+
+    <header class="standalone-solid-header">
+        <div style="display: flex; align-items: center; gap: 4px;">
+            <button onclick="handleBack()" class="back-btn" title="Go Back">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <div class="logo-container">
+                <img src="images/maurya_logo.png" alt="MD Enterprise">
+                <h1>MD Enterprise</h1>
+            </div>
+        </div>
+        <nav>
+            <ul><li><a href="index.html">Home</a></li></ul>
+        </nav>
+    </header>
+
+    <main id="app-main">
+        <div class="auth-wrapper">
+            <div class="auth-box">
+                <img src="images/maurya_logo.png" alt="Logo" class="auth-logo">
+                <h2 id="form-title">Welcome Back</h2>
+                <p id="form-subtitle">Login to your MD Enterprise account.</p>
+
+                <div id="auth-error" class="error-msg"></div>
+
+                <form id="auth-form">
+                    <div class="input-group signup-only" id="name-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="input-field" placeholder="e.g. Rahul Sharma">
+                    </div>
+                    <div class="input-group signup-only" id="phone-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="input-field" placeholder="10-digit mobile number" maxlength="10">
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="input-field" placeholder="you@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="input-field" placeholder="Enter your password" required minlength="6">
+                    </div>
+                    <button type="submit" class="auth-btn" id="submit-btn">Login</button>
+                </form>
+
+                <div class="auth-toggle">
+                    <span id="toggle-text">Don't have an account?</span> 
+                    <a id="toggle-link">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function handleBack() {
+            if (window.history.length > 1) window.history.back();
+            else window.location.href = 'index.html';
+        }
+        const isNativeApp = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches || /wv|WebView|(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(navigator.userAgent);
+        if (isNativeApp) document.body.classList.add('is-native');
+
+        // --- UI Toggle Logic ---
+        let isLoginMode = true;
+        const formTitle = document.getElementById('form-title');
+        const formSubtitle = document.getElementById('form-subtitle');
+        const submitBtn = document.getElementById('submit-btn');
+        const toggleText = document.getElementById('toggle-text');
+        const toggleLink = document.getElementById('toggle-link');
+        const signupFields = document.querySelectorAll('.signup-only');
+        const errorMsg = document.getElementById('auth-error');
+
+        toggleLink.addEventListener('click', () => {
+            isLoginMode = !isLoginMode;
+            errorMsg.classList.remove('show');
+            if (isLoginMode) {
+                formTitle.textContent = 'Welcome Back';
+                formSubtitle.textContent = 'Login to your MD Enterprise account.';
+                submitBtn.textContent = 'Login';
+                toggleText.textContent = "Don't have an account?";
+                toggleLink.textContent = 'Sign Up';
+                signupFields.forEach(el => el.style.display = 'none');
+            } else {
+                formTitle.textContent = 'Create Account';
+                formSubtitle.textContent = 'Join MD Enterprise today.';
+                submitBtn.textContent = 'Sign Up';
+                toggleText.textContent = "Already have an account?";
+                toggleLink.textContent = 'Login';
+                signupFields.forEach(el => el.style.display = 'block');
+            }
+        });
+
+        // --- Firebase Logic ---
+        window.addEventListener('md-global-ready', () => {
+            const auth = window.MDAuth;
+            if (!auth) return;
+
+            // If already logged in, redirect to account
+            auth.onAuthStateChanged(user => {
+                if (user) window.location.href = 'account.html';
+            });
+
+            document.getElementById('auth-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errorMsg.classList.remove('show');
+                submitBtn.disabled = true;
+                submitBtn.textContent = isLoginMode ? 'Logging in...' : 'Creating account...';
+
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                try {
+                    const { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js");
+                    
+                    if (isLoginMode) {
+                        await signInWithEmailAndPassword(auth, email, password);
+                    } else {
+                        const name = document.getElementById('name').value;
+                        const phone = document.getElementById('phone').value;
+                        const userCred = await createUserWithEmailAndPassword(auth, email, password);
+                        await updateProfile(userCred.user, { displayName: name });
+                        // Save to Firestore
+                        const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+                        await setDoc(doc(window.MDDB, "users", userCred.user.uid), {
+                            fullName: name, phone: phone, email: email, profileCompleted: false
+                        }, { merge: true });
+                    }
+                    window.location.href = 'account.html';
+                } catch (err) {
+                    errorMsg.textContent = err.message.replace('Firebase: ', '');
+                    errorMsg.classList.add('show');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = isLoginMode ? 'Login' : 'Sign Up';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

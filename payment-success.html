@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b132b">
+    <link rel="manifest" href="/manifest.json">
+    <script type="module" src="auth-global.js" defer></script>
+    
+    <title>Payment Successful - MD Enterprise</title>
+    
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body.app-shell { background-color: #f4faf2; }
+        
+        .success-container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 40px 30px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 1px solid rgba(94, 43, 151, 0.1);
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: #22c55e;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .success-container h2 {
+            color: var(--primary-purple);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .success-container p {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .order-details-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .order-details-box p {
+            margin: 8px 0;
+            color: #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-details-box strong {
+            color: #0f172a;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .btn-home, .btn-store {
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-home {
+            background: var(--primary-purple);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(94, 43, 151, 0.3);
+        }
+        .btn-home:active { transform: scale(0.98); background: var(--purple-hover); }
+
+        .btn-store {
+            background: #ffffff;
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+        }
+        .btn-store:active { transform: scale(0.98); background: #f1f5f9; }
+
+        /* Payment ID Copy Box */
+        .payment-id-box {
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #0369a1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .payment-id-box:active { background: #bae6fd; }
+    </style>
+</head>
+<body class="app-shell">
+
+    <header class="standalone-solid-header">
+        <div class="logo-container">
+            <img src="images/maurya_logo.png" alt="MD Enterprise">
+            <h1>Payment Receipt</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" style="color: #fff; text-decoration: none; font-weight: 600;">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app-main">
+        <div class="container">
+            <div class="success-container">
+                <div class="success-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2>Payment Successful!</h2>
+                <p>Thank you for shopping with <strong>MD Enterprise</strong>. Your order has been successfully placed.</p>
+
+                <div class="order-details-box">
+                    <p><strong>📦 Order Status:</strong> <span style="color: #22c55e; font-weight: bold;">Confirmed</span></p>
+                    <p><strong>📍 Delivery Location:</strong> Barabanki & Lucknow Region</p>
+                    <p><strong>📞 Support Helpline:</strong> <a href="tel:+919918582184" style="color: var(--primary-purple); text-decoration: none; font-weight: bold;">+91 99185-82184</a></p>
+                    
+                    <!-- Payment ID Box -->
+                    <div class="payment-id-box" id="payment-id-display" onclick="copyPaymentId()">
+                        <span id="payment-id-text">Loading...</span>
+                        <i class="fa-regular fa-copy" title="Copy to clipboard"></i>
+                    </div>
+                </div>
+
+                <div class="action-btns">
+                    <a href="account.html" class="btn-home">View Order Details</a>
+                    <a href="store.html" class="btn-store">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: 30px;">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>MD Enterprise</h3>
+                <p>Your trusted destination for professional hardware tools, home fixtures, industrial equipment, and premium paints.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MD Enterprise. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Native App Detection
+        const isNativeApp = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches || /wv|WebView|(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(navigator.userAgent);
+        if (isNativeApp) document.body.classList.add('is-native');
+
+        // Extract Payment ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const paymentId = urlParams.get('payment_id');
+
+        const paymentIdText = document.getElementById('payment-id-text');
+        if (paymentId) {
+            paymentIdText.textContent = paymentId;
+        } else {
+            paymentIdText.textContent = "Payment ID not found";
+            document.getElementById('payment-id-display').style.cursor = 'default';
+            document.getElementById('payment-id-display').onclick = null;
+        }
+
+        // Copy to clipboard function
+        function copyPaymentId() {
+            if (!paymentId) return;
+            navigator.clipboard.writeText(paymentId).then(() => {
+                const originalText = paymentIdText.textContent;
+                paymentIdText.textContent = "✅ Copied to clipboard!";
+                setTimeout(() => {
+                    paymentIdText.textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert("Could not copy. Please write it down manually: " + paymentId);
+            });
+        }
+    </script>
+</body>
+</html>
